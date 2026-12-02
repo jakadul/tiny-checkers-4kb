@@ -98,7 +98,7 @@ def pick(g,lim):
     return best
 def name(p):
     return ''.join('abcdefgh'[i%4*2+i//4%2]+str(i//4+1) for i in p)
-TOT=int(os.environ.get('NODES','20000000'))
+TOT=int(os.environ.get('NODES','14000000'))
 used=0
 g=P('/game',{})
 while g.get('status')!='done':
