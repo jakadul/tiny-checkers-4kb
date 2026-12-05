@@ -4,15 +4,9 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/jakadul/tiny-checkers-4kb/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/jakadul/tiny-checkers-4kb/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-A checkers (8x8 English draughts) engine in under 4 KB of Python: bitboard
-move generation, PVS alpha-beta with a transposition table, killer and history
-ordering, late-move reductions, capture quiescence and single-reply extension.
-The evaluation adds piece-square tables, mobility and a near-crowning bonus.
-Search is bounded by node budget (never by clock), so every trial replays move
-for move.
+Checkers in 4 KB of Python: bitboard PVS search (TT, killers, LMR) with a
+128-16-1 net eval summed in one big int, trained on house-search labels.
+Code and int8 weights are packed together with lzma inside main.py.
+Node budget, no clock, so trials replay exactly.
 
-## Run it
-
-```sh
-MAKEFUN_ENV_URL=http://localhost:8080 python3 -P -s main.py
-```
+`MAKEFUN_ENV_URL=http://localhost:8080 python3 main.py`
