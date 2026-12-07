@@ -4,9 +4,10 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/jakadul/tiny-checkers-4kb/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/jakadul/tiny-checkers-4kb/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-Checkers in 4 KB of Python: bitboard PVS search (TT, killers, LMR) with a
-128-16-1 net eval summed in one big int, trained on house-search labels.
-Code and int8 weights are packed together with lzma inside main.py.
-Node budget, no clock, so trials replay exactly.
+Checkers in 4 KB of Python: 36-bit ghost-square bitboard PVS search (staged TT-first,
+full QS TT, RFP, razoring, countermove, killers, history + malus, LMR-hist, 40-ply draw
+awareness) with a tapered 2-bucket H=24 Bipolar SCReLU NNUE + mobility/support features
+packed via pair4 QAT + lzma inside main.py. Fixed deterministic node budget (no clock reads)
+so every trial replays byte-for-byte identically.
 
 `MAKEFUN_ENV_URL=http://localhost:8080 python3 main.py`
